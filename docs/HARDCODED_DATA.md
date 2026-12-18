@@ -1,6 +1,7 @@
 # 硬编码数据来源说明
 
-本文记录 Kill Aura 代码中所有会影响目标选择/攻击行为的硬编码数据，以及它们的来源和推导方式。目标版本固定为 **Minecraft 26.3**；升级游戏版本时必须重新核对本文。
+本文记录 Kill Aura 代码中所有会影响目标选择/攻击行为的硬编码数据，以及它们的来源和推导方式。
+数据按 **Minecraft 26.2 / 26.3** 核对，两代共用同一套集合；升级游戏版本时必须重新核对本文。
 
 约定：
 
@@ -19,6 +20,7 @@
 | 代码位置 | `src/main/java/dev/dsh/killaura/TargetClassifier.java` |
 
 `minecraft-merged-deobf-26.3.jar` 是 Loom 使用的合并/去混淆客户端+服务端 jar；类名和资源名与 26.3 官方名一致。
+26.2 用同目录下的 `26.2/minecraft-merged-deobf-26.2.jar` 对照。
 
 26.2 → 26.3 的核对结果：战利品表集合完全一致（109 个表、30 个空表、每个表的 `pools` 是否为空均无变化），
 下面四个硬编码集合因此保持不变。26.3 新增的实体只有 `minecraft:cushion`（`decoration.Cushion extends BlockAttachedEntity extends Entity`，不是 `LivingEntity`，无法被选中）、

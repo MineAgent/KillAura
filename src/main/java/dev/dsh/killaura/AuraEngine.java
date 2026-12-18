@@ -11,7 +11,6 @@ import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.protocol.game.ServerboundMovePlayerPacket;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 import org.slf4j.Logger;
@@ -84,8 +83,8 @@ public final class AuraEngine {
         }
 
         mc.gameMode.attack(player, target);
-        // Since 26.3 MultiPlayerGameMode#attack no longer swings; do what Minecraft#startAttack does.
-        player.swing(InteractionHand.MAIN_HAND, player.getMainHandItem().getAttackAnimation(), false);
+        // 26.2 already swings inside attack; 26.3 needs the extra swing SwingCompat provides.
+        SwingCompat.swing(player);
 
         lastTargetName = target.getName().getString();
         lastAttackAt = System.currentTimeMillis();
